@@ -20,10 +20,10 @@
       --bg-deep: #0d0b0a;
       --bg-card: #1c1815;
       --bg-light: #fdf8f3;
-      --accent: #ffb347;      /* warm orange */
-      --accent-2: #e85a4f;    /* vibrant coral */
-      --accent-3: #f7c948;    /* sunny yellow */
-      --accent-4: #6a994e;    /* fresh green */
+      --accent: #ffb347;
+      --accent-2: #e85a4f;
+      --accent-3: #f7c948;
+      --accent-4: #6a994e;
       --text-light: #fdf8f3;
       --text-dark: #1e1b18;
       --text-muted: #cbbfaf;
@@ -129,6 +129,7 @@
       display: flex;
       gap: 2.2rem;
       list-style: none;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -261,14 +262,12 @@
       opacity: 1;
     }
 
-    /* Interactive CTA row */
     .cta-row {
       display: flex;
       gap: 1.5rem;
       flex-wrap: wrap;
     }
 
-    /* Features */
     .features {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -615,6 +614,8 @@
       box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.9);
       position: relative;
       animation: popIn 0.35s ease;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     @keyframes popIn {
@@ -683,6 +684,247 @@
       color: var(--accent-3);
     }
 
+    /* ---------- ORDER PAGE & RECEIPT ---------- */
+    .order-page-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .cart-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cart-card h3 {
+      margin-bottom: 1.4rem;
+      font-size: 1.8rem;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 1rem;
+    }
+
+    .cart-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .cart-item-price {
+      color: var(--accent-3);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .qty-btn {
+      background: #0f0d0b;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-light);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--accent-2);
+      color: white;
+      border-color: var(--accent-2);
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--accent-2);
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      padding: 0.2rem;
+    }
+
+    .remove-btn:hover {
+      color: #ff8a7a;
+      transform: scale(1.1);
+    }
+
+    .receipt-card {
+      background: #0f0d0b;
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px dashed var(--accent-3);
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+
+    .receipt-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent-3);
+    }
+
+    .receipt-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .receipt-line.total {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 0.8rem;
+      padding-top: 1rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-3);
+    }
+
+    .receipt-divider {
+      border-top: 1px dashed var(--border-subtle);
+      margin: 1rem 0;
+    }
+
+    .empty-cart-msg {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .order-page-grid .btn {
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+
+    /* ---------- RESERVATIONS PAGE ---------- */
+    .reservations-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+
+    .reservation-info-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .reservation-info-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .reservation-info-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .reservation-info-card i {
+      color: var(--accent-3);
+      font-size: 1.4rem;
+      width: 2rem;
+    }
+
+    .reservation-form-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow);
+    }
+
+    .reservation-form-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.6rem;
+      background: linear-gradient(135deg, #ffb347, #f7c948);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .reservation-form-card .btn {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .past-reservations {
+      margin-top: 2rem;
+      background: #0f0d0b;
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .past-reservations h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--accent-3);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .reservation-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .reservation-entry:last-child {
+      border-bottom: none;
+    }
+
+    .reservation-entry i {
+      color: var(--accent-4);
+      margin-right: 0.5rem;
+    }
+
+    .reservation-entry .res-date {
+      color: var(--accent-3);
+      font-weight: 600;
+    }
+
     /* ---------- FOOTER ---------- */
     footer {
       border-top: 1px solid rgba(255, 179, 71, 0.15);
@@ -706,6 +948,9 @@
       .about-grid { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
       .features { grid-template-columns: 1fr 1fr; }
+      .order-page-grid { grid-template-columns: 1fr; }
+      .receipt-card { position: static; }
+      .reservations-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 700px) {
@@ -726,6 +971,7 @@
       h2 { font-size: 2rem; }
       .modal-box { padding: 1.8rem; }
       .hero-image { height: 240px; }
+      .cart-item-row { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -742,6 +988,8 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
         <li><a href="#" class="nav-link" data-page="menu">Menu</a></li>
+        <li><a href="#" class="nav-link" data-page="order">Order</a></li>
+        <li><a href="#" class="nav-link" data-page="reservations">Reservations</a></li>
         <li><a href="#" class="nav-link" data-page="about">About</a></li>
         <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
       </ul>
@@ -846,6 +1094,97 @@
       </div>
     </section>
 
+    <!-- ORDER PAGE (CART & RECEIPT) -->
+    <section id="order" class="page">
+      <h2>Your order</h2>
+      <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Review your items and see your receipt in real time.</p>
+      <div class="order-page-grid">
+        <div class="cart-card">
+          <h3><i class="fas fa-shopping-basket" style="color: var(--accent-3); margin-right: 8px;"></i> Cart items</h3>
+          <div id="cartItemsContainer">
+            <p class="empty-cart-msg" id="emptyCartMsg">Your cart is empty. Head to the <a href="#" data-page="menu" class="accent" style="text-decoration: underline;">menu</a> to add dishes!</p>
+          </div>
+        </div>
+        <div class="receipt-card">
+          <h3>Receipt</h3>
+          <p class="receipt-sub">The Gilded Fork · estimate</p>
+          <div id="receiptLines">
+            <p class="empty-cart-msg" style="padding: 1rem 0; font-size: 0.9rem;">No items yet.</p>
+          </div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-line total" id="receiptTotalLine" style="display: none;">
+            <span>Total</span>
+            <span id="receiptTotal">$0.00</span>
+          </div>
+          <button class="btn" id="checkoutFromOrderPage" style="width: 100%; margin-top: 1.5rem;" disabled>
+            <i class="fas fa-check-circle"></i> Place order
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVATIONS PAGE -->
+    <section id="reservations" class="page">
+      <h2>Reserve a table</h2>
+      <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Book online — we'll hold your table for 15 minutes past the reservation time.</p>
+      <div class="reservations-grid">
+        <div class="reservation-info-card">
+          <h3>Good to know</h3>
+          <p><i class="fas fa-clock"></i> Open Tuesday – Sunday, 5pm – 11pm</p>
+          <p><i class="fas fa-users"></i> For parties larger than 7, please call us.</p>
+          <p><i class="fas fa-phone-alt"></i> (555) 123-4567</p>
+          <p><i class="fas fa-map-pin"></i> 123 Culinary Lane, Downtown District</p>
+          <div style="margin-top: 1.8rem; border-radius: 20px; overflow: hidden;">
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600&q=80" alt="Table setting with wine glasses" style="width:100%; height:180px; object-fit:cover;">
+          </div>
+          <div class="past-reservations" id="pastReservations" style="display: none;">
+            <h4><i class="fas fa-history" style="margin-right: 8px;"></i> Your recent bookings</h4>
+            <div id="pastReservationsList"></div>
+          </div>
+        </div>
+        <div class="reservation-form-card">
+          <h3>Book now</h3>
+          <form id="pageReservationForm">
+            <div class="form-group">
+              <label for="resName">Full name</label>
+              <input type="text" id="resName" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="resEmail">Email</label>
+              <input type="email" id="resEmail" placeholder="jane@example.com" required>
+            </div>
+            <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+              <div>
+                <label for="resDate">Date</label>
+                <input type="date" id="resDate" required>
+              </div>
+              <div>
+                <label for="resTime">Time</label>
+                <input type="time" id="resTime" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="resGuests">Number of guests</label>
+              <select id="resGuests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+                <option value="7+">7+ guests (we'll call you)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="resNotes">Special requests (optional)</label>
+              <textarea id="resNotes" placeholder="Allergies, celebrations, seating preference..." style="min-height: 80px;"></textarea>
+            </div>
+            <button type="submit" class="btn"><i class="fas fa-calendar-check"></i> Confirm reservation</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT PAGE -->
     <section id="about" class="page">
       <h2>Our story</h2>
@@ -922,7 +1261,7 @@
     </div>
   </footer>
 
-  <!-- ========== BOOKING MODAL ========== -->
+  <!-- ========== BOOKING MODAL (quick access from home) ========== -->
   <div class="modal-overlay" id="bookingModal">
     <div class="modal-box">
       <button class="modal-close" id="closeBooking">&times;</button>
@@ -964,14 +1303,13 @@
     </div>
   </div>
 
-  <!-- ========== ORDER MODAL ========== -->
+  <!-- ========== ORDER MODAL (quick order from home) ========== -->
   <div class="modal-overlay" id="orderModal">
     <div class="modal-box">
       <button class="modal-close" id="closeOrder">&times;</button>
       <h3>Your order</h3>
       <p class="sub">Freshly prepared · ready in 20–30 min</p>
       <div id="orderItemsContainer">
-        <!-- dynamic items appear here -->
         <p id="emptyOrderMsg" style="color: var(--text-muted); font-style: italic;">Your cart is empty. Add something delicious from the menu!</p>
       </div>
       <div class="order-summary" id="orderSummary" style="display: none;">
@@ -990,6 +1328,12 @@
   <!-- ========== JAVASCRIPT ========== -->
   <script>
     (function() {
+      // ---------- GLOBAL STATE ----------
+      // Each item: { name, price, quantity }
+      let cart = [];
+      // Reservation history (for demo)
+      let reservations = [];
+
       // ---------- PAGE NAVIGATION ----------
       const pages = document.querySelectorAll('.page');
       const navLinks = document.querySelectorAll('.nav-link');
@@ -1012,6 +1356,14 @@
           navMenu.classList.remove('show');
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // If navigating to order page, refresh display
+        if (pageId === 'order') {
+          renderOrderPage();
+        }
+        if (pageId === 'reservations') {
+          renderPastReservations();
+        }
       }
 
       navLinks.forEach(link => {
@@ -1020,6 +1372,21 @@
           const pageId = link.dataset.page;
           if (pageId) showPage(pageId);
         });
+      });
+
+      // Quick links inside content (e.g., "menu" in empty cart message)
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-page]');
+        if (target && target.tagName !== 'A' && target.classList.contains('accent')) {
+          // handled above? Actually the empty cart message has <a data-page="menu">.
+          // The general navLinks handler won't catch it. Let's handle any element with data-page
+          // that is not a nav-link (to avoid double firing)
+          if (!target.classList.contains('nav-link')) {
+            e.preventDefault();
+            const pageId = target.dataset.page;
+            if (pageId) showPage(pageId);
+          }
+        }
       });
 
       // Mobile menu toggle
@@ -1033,33 +1400,242 @@
         }
       });
 
-      // ---------- MODAL HANDLING ----------
-      const bookingModal = document.getElementById('bookingModal');
+      // ---------- HELPER: format currency ----------
+      function formatMoney(amount) {
+        return '$' + amount.toFixed(2);
+      }
+
+      // ---------- HELPER: get cart totals ----------
+      function getCartTotals() {
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const tax = subtotal * 0.08;
+        const total = subtotal + tax;
+        return { subtotal, tax, total };
+      }
+
+      // ---------- RENDER ORDER PAGE (cart + receipt) ----------
+      const cartItemsContainer = document.getElementById('cartItemsContainer');
+      const receiptLines = document.getElementById('receiptLines');
+      const receiptTotalLine = document.getElementById('receiptTotalLine');
+      const receiptTotalEl = document.getElementById('receiptTotal');
+      const checkoutFromOrderPage = document.getElementById('checkoutFromOrderPage');
+
+      function renderOrderPage() {
+        // Render cart items
+        if (!cartItemsContainer || !receiptLines) return;
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `<p class="empty-cart-msg" id="emptyCartMsg">Your cart is empty. Head to the <a href="#" data-page="menu" class="accent" style="text-decoration: underline;">menu</a> to add dishes!</p>`;
+          receiptLines.innerHTML = `<p class="empty-cart-msg" style="padding: 1rem 0; font-size: 0.9rem;">No items yet.</p>`;
+          receiptTotalLine.style.display = 'none';
+          if (checkoutFromOrderPage) checkoutFromOrderPage.disabled = true;
+          return;
+        }
+
+        // Cart items with quantity controls
+        cartItemsContainer.innerHTML = '';
+        cart.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'cart-item-row';
+          row.innerHTML = `
+            <div style="flex:1;">
+              <div class="cart-item-name">${item.name}</div>
+              <div style="font-size:0.85rem; color:var(--text-muted);">${formatMoney(item.price)} each</div>
+            </div>
+            <div class="cart-item-controls">
+              <button class="qty-btn" data-index="${index}" data-action="decrease"><i class="fas fa-minus"></i></button>
+              <span style="min-width:24px; text-align:center; font-weight:600;">${item.quantity}</span>
+              <button class="qty-btn" data-index="${index}" data-action="increase"><i class="fas fa-plus"></i></button>
+              <button class="remove-btn" data-index="${index}" title="Remove item"><i class="fas fa-trash-alt"></i></button>
+            </div>
+            <div class="cart-item-price">${formatMoney(item.price * item.quantity)}</div>
+          `;
+          cartItemsContainer.appendChild(row);
+        });
+
+        // Attach listeners for quantity and remove
+        cartItemsContainer.querySelectorAll('.qty-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const index = parseInt(btn.dataset.index);
+            const action = btn.dataset.action;
+            if (action === 'increase') {
+              cart[index].quantity += 1;
+            } else if (action === 'decrease') {
+              if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+              } else {
+                cart.splice(index, 1);
+              }
+            }
+            renderOrderPage();
+            syncWithOrderModal();
+          });
+        });
+
+        cartItemsContainer.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const index = parseInt(btn.dataset.index);
+            cart.splice(index, 1);
+            renderOrderPage();
+            syncWithOrderModal();
+          });
+        });
+
+        // Render receipt
+        const { subtotal, tax, total } = getCartTotals();
+        receiptLines.innerHTML = '';
+        cart.forEach(item => {
+          const line = document.createElement('div');
+          line.className = 'receipt-line';
+          line.innerHTML = `<span>${item.quantity} × ${item.name}</span><span>${formatMoney(item.price * item.quantity)}</span>`;
+          receiptLines.appendChild(line);
+        });
+        // Add subtotal, tax lines
+        const subLine = document.createElement('div');
+        subLine.className = 'receipt-line';
+        subLine.style.marginTop = '0.8rem';
+        subLine.style.borderTop = '1px dashed var(--border-subtle)';
+        subLine.style.paddingTop = '0.8rem';
+        subLine.innerHTML = `<span>Subtotal</span><span>${formatMoney(subtotal)}</span>`;
+        receiptLines.appendChild(subLine);
+
+        const taxLine = document.createElement('div');
+        taxLine.className = 'receipt-line';
+        taxLine.innerHTML = `<span>Tax (8%)</span><span>${formatMoney(tax)}</span>`;
+        receiptLines.appendChild(taxLine);
+
+        receiptTotalLine.style.display = 'flex';
+        receiptTotalEl.textContent = formatMoney(total);
+
+        if (checkoutFromOrderPage) checkoutFromOrderPage.disabled = false;
+      }
+
+      // Checkout from order page
+      if (checkoutFromOrderPage) {
+        checkoutFromOrderPage.addEventListener('click', () => {
+          if (cart.length === 0) return;
+          const { total } = getCartTotals();
+          alert(`✅ Order placed!\n\nTotal: ${formatMoney(total)}\n\nWe'll start preparing your meal right away.`);
+          cart = [];
+          renderOrderPage();
+          syncWithOrderModal();
+        });
+      }
+
+      // ---------- CART FUNCTIONS (shared between modal & page) ----------
+      function addToCart(name, price) {
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+        renderOrderPage();
+        syncWithOrderModal();
+      }
+
+      // ---------- ORDER MODAL (quick order from home) ----------
       const orderModal = document.getElementById('orderModal');
-      const openBookingBtn = document.getElementById('openBookingBtn');
+      const orderItemsContainer = document.getElementById('orderItemsContainer');
+      const orderSummary = document.getElementById('orderSummary');
+      const subtotalPriceEl = document.getElementById('subtotalPrice');
+      const taxPriceEl = document.getElementById('taxPrice');
+      const totalPriceEl = document.getElementById('totalPrice');
+      const placeOrderBtn = document.getElementById('placeOrderBtn');
+      const orderNameInput = document.getElementById('orderName');
       const openOrderBtn = document.getElementById('openOrderBtn');
-      const closeBooking = document.getElementById('closeBooking');
       const closeOrder = document.getElementById('closeOrder');
 
-      function openModal(modal) {
-        modal.classList.add('open');
-      }
-      function closeModal(modal) {
-        modal.classList.remove('open');
+      function syncWithOrderModal() {
+        if (!orderItemsContainer) return;
+        // Update the order modal to reflect current cart
+        if (cart.length === 0) {
+          orderItemsContainer.innerHTML = `<p id="emptyOrderMsg" style="color: var(--text-muted); font-style: italic;">Your cart is empty. Add something delicious from the menu!</p>`;
+          orderSummary.style.display = 'none';
+          if (placeOrderBtn) placeOrderBtn.disabled = true;
+          return;
+        }
+
+        orderItemsContainer.innerHTML = '';
+        cart.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.style.display = 'flex';
+          row.style.justifyContent = 'space-between';
+          row.style.alignItems = 'center';
+          row.style.padding = '0.6rem 0';
+          row.style.borderBottom = '1px solid var(--border-subtle)';
+          row.innerHTML = `
+            <span style="color: var(--text-light); font-size:0.95rem;">${item.quantity} × ${item.name}</span>
+            <span style="display:flex; align-items:center; gap:12px;">
+              <span style="color: var(--accent-3); font-weight:600;">${formatMoney(item.price * item.quantity)}</span>
+              <button class="remove-item-modal" data-index="${index}" style="background:none; border:none; color: var(--accent-2); cursor:pointer; font-size:1.1rem;" title="Remove">&times;</button>
+            </span>
+          `;
+          orderItemsContainer.appendChild(row);
+        });
+
+        orderItemsContainer.querySelectorAll('.remove-item-modal').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.index);
+            cart.splice(idx, 1);
+            syncWithOrderModal();
+            renderOrderPage();
+          });
+        });
+
+        const { subtotal, tax, total } = getCartTotals();
+        subtotalPriceEl.textContent = formatMoney(subtotal);
+        taxPriceEl.textContent = formatMoney(tax);
+        totalPriceEl.textContent = formatMoney(total);
+        orderSummary.style.display = 'block';
+        if (placeOrderBtn) placeOrderBtn.disabled = false;
       }
 
-      openBookingBtn.addEventListener('click', () => openModal(bookingModal));
-      openOrderBtn.addEventListener('click', () => openModal(orderModal));
-      closeBooking.addEventListener('click', () => closeModal(bookingModal));
-      closeOrder.addEventListener('click', () => closeModal(orderModal));
+      // Open/close order modal
+      if (openOrderBtn) {
+        openOrderBtn.addEventListener('click', () => {
+          syncWithOrderModal();
+          orderModal.classList.add('open');
+        });
+      }
+      if (closeOrder) {
+        closeOrder.addEventListener('click', () => orderModal.classList.remove('open'));
+      }
 
-      // Close modal on overlay click
+      // Place order from modal
+      if (placeOrderBtn) {
+        placeOrderBtn.addEventListener('click', () => {
+          if (cart.length === 0) return;
+          const name = orderNameInput.value.trim() || 'Guest';
+          const { total } = getCartTotals();
+          alert(`✅ Order placed!\n\nThank you, ${name}!\nYour total is ${formatMoney(total)}.\nWe'll start preparing your meal right away.`);
+          cart = [];
+          syncWithOrderModal();
+          renderOrderPage();
+          orderNameInput.value = '';
+          orderModal.classList.remove('open');
+        });
+      }
+
+      // ---------- BOOKING MODAL (quick from home) ----------
+      const bookingModal = document.getElementById('bookingModal');
+      const openBookingBtn = document.getElementById('openBookingBtn');
+      const closeBooking = document.getElementById('closeBooking');
+
+      if (openBookingBtn) {
+        openBookingBtn.addEventListener('click', () => bookingModal.classList.add('open'));
+      }
+      if (closeBooking) {
+        closeBooking.addEventListener('click', () => bookingModal.classList.remove('open'));
+      }
+
+      // Close modals on overlay click
       window.addEventListener('click', (e) => {
-        if (e.target === bookingModal) closeModal(bookingModal);
-        if (e.target === orderModal) closeModal(orderModal);
+        if (e.target === bookingModal) bookingModal.classList.remove('open');
+        if (e.target === orderModal) orderModal.classList.remove('open');
       });
 
-      // ---------- BOOKING FORM ----------
+      // ---------- BOOKING FORM (modal) ----------
       const bookingForm = document.getElementById('bookingForm');
       if (bookingForm) {
         bookingForm.addEventListener('submit', (e) => {
@@ -1068,31 +1644,80 @@
           const date = document.getElementById('bookDate').value;
           const time = document.getElementById('bookTime').value;
           const guests = document.getElementById('bookGuests').value;
-          alert(`✨ Table booked!\n\n${name}, we have reserved a table for ${guests} on ${date} at ${time}.\nWe'll send a confirmation email shortly.`);
-          closeModal(bookingModal);
+          const email = document.getElementById('bookEmail').value;
+
+          // Save reservation
+          reservations.push({ name, date, time, guests, email });
+
+          alert(`✨ Table booked!\n\n${name}, we have reserved a table for ${guests} on ${date} at ${time}.\nWe'll send a confirmation email to ${email} shortly.`);
+          bookingModal.classList.remove('open');
           bookingForm.reset();
+          renderPastReservations();
         });
       }
 
-      // ---------- ORDER SYSTEM ----------
-      let orderItems = []; // { name, price }
-      const orderItemsContainer = document.getElementById('orderItemsContainer');
-      const emptyOrderMsg = document.getElementById('emptyOrderMsg');
-      const orderSummary = document.getElementById('orderSummary');
-      const subtotalPriceEl = document.getElementById('subtotalPrice');
-      const taxPriceEl = document.getElementById('taxPrice');
-      const totalPriceEl = document.getElementById('totalPrice');
-      const placeOrderBtn = document.getElementById('placeOrderBtn');
-      const orderNameInput = document.getElementById('orderName');
+      // ---------- RESERVATIONS PAGE (dedicated) ----------
+      const pageReservationForm = document.getElementById('pageReservationForm');
+      const pastReservations = document.getElementById('pastReservations');
+      const pastReservationsList = document.getElementById('pastReservationsList');
 
-      // Listen for "Add to order" buttons on menu page
+      function renderPastReservations() {
+        if (!pastReservationsList) return;
+        if (reservations.length === 0) {
+          pastReservations.style.display = 'none';
+          return;
+        }
+        pastReservations.style.display = 'block';
+        pastReservationsList.innerHTML = '';
+        // Show most recent first
+        [...reservations].reverse().slice(0, 3).forEach(r => {
+          const entry = document.createElement('div');
+          entry.className = 'reservation-entry';
+          entry.innerHTML = `
+            <span><i class="fas fa-calendar-check"></i> ${r.guests} guests</span>
+            <span class="res-date">${r.date} at ${r.time}</span>
+          `;
+          pastReservationsList.appendChild(entry);
+        });
+      }
+
+      if (pageReservationForm) {
+        // Set min date for reservation
+        const resDate = document.getElementById('resDate');
+        if (resDate) {
+          const today = new Date().toISOString().split('T')[0];
+          resDate.min = today;
+        }
+
+        pageReservationForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('resName').value;
+          const email = document.getElementById('resEmail').value;
+          const date = document.getElementById('resDate').value;
+          const time = document.getElementById('resTime').value;
+          const guests = document.getElementById('resGuests').value;
+          const notes = document.getElementById('resNotes').value;
+
+          reservations.push({ name, date, time, guests, email, notes });
+          alert(`✨ Reservation confirmed!\n\n${name}, we have reserved a table for ${guests} on ${date} at ${time}.\nConfirmation sent to ${email}.`);
+          pageReservationForm.reset();
+          renderPastReservations();
+        });
+      }
+
+      // Set min date for booking modal
+      const bookDateModal = document.getElementById('bookDate');
+      if (bookDateModal) {
+        const today = new Date().toISOString().split('T')[0];
+        bookDateModal.min = today;
+      }
+
+      // ---------- MENU ADD TO ORDER BUTTONS ----------
       document.querySelectorAll('.order-menu-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const item = btn.dataset.item;
+          const name = btn.dataset.item;
           const price = parseFloat(btn.dataset.price);
-          orderItems.push({ name: item, price: price });
-          updateOrderDisplay();
-          // Optional: show a little feedback
+          addToCart(name, price);
           btn.innerHTML = '<i class="fas fa-check"></i> Added';
           setTimeout(() => {
             btn.innerHTML = '<i class="fas fa-plus"></i> Add to order';
@@ -1100,81 +1725,7 @@
         });
       });
 
-      // Also add from the home page hero "Order food" — it just opens modal
-      // But we could pre-add something? No, just open modal.
-
-      function updateOrderDisplay() {
-        // Clear container but keep empty message template
-        orderItemsContainer.innerHTML = '';
-
-        if (orderItems.length === 0) {
-          orderItemsContainer.innerHTML = '<p id="emptyOrderMsg" style="color: var(--text-muted); font-style: italic;">Your cart is empty. Add something delicious from the menu!</p>';
-          orderSummary.style.display = 'none';
-          placeOrderBtn.disabled = true;
-          return;
-        }
-
-        // Build item list
-        let subtotal = 0;
-        orderItems.forEach((item, index) => {
-          subtotal += item.price;
-          const itemRow = document.createElement('div');
-          itemRow.style.display = 'flex';
-          itemRow.style.justifyContent = 'space-between';
-          itemRow.style.alignItems = 'center';
-          itemRow.style.padding = '0.6rem 0';
-          itemRow.style.borderBottom = '1px solid var(--border-subtle)';
-          itemRow.innerHTML = `
-            <span style="color: var(--text-light); font-size:0.95rem;">${item.name}</span>
-            <span style="display:flex; align-items:center; gap:12px;">
-              <span style="color: var(--accent-3); font-weight:600;">$${item.price}</span>
-              <button class="remove-item" data-index="${index}" style="background:none; border:none; color: var(--accent-2); cursor:pointer; font-size:1.1rem;" title="Remove">&times;</button>
-            </span>
-          `;
-          orderItemsContainer.appendChild(itemRow);
-        });
-
-        // Attach remove listeners
-        document.querySelectorAll('.remove-item').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            const idx = parseInt(btn.dataset.index);
-            orderItems.splice(idx, 1);
-            updateOrderDisplay();
-          });
-        });
-
-        // Update summary
-        const tax = subtotal * 0.08;
-        const total = subtotal + tax;
-        subtotalPriceEl.textContent = `$${subtotal.toFixed(2)}`;
-        taxPriceEl.textContent = `$${tax.toFixed(2)}`;
-        totalPriceEl.textContent = `$${total.toFixed(2)}`;
-        orderSummary.style.display = 'block';
-        placeOrderBtn.disabled = false;
-      }
-
-      // Place order
-      placeOrderBtn.addEventListener('click', () => {
-        if (orderItems.length === 0) return;
-        const name = orderNameInput.value.trim() || 'Guest';
-        const total = orderItems.reduce((sum, i) => sum + i.price, 0) * 1.08;
-        alert(`✅ Order placed!\n\nThank you, ${name}!\nYour total is $${total.toFixed(2)}.\nWe'll start preparing your meal right away.`);
-        // Reset order
-        orderItems = [];
-        updateOrderDisplay();
-        orderNameInput.value = '';
-        closeModal(orderModal);
-        // Optionally navigate to home? No, stay.
-      });
-
-      // Ensure booking date min is today
-      const bookDateInput = document.getElementById('bookDate');
-      if (bookDateInput) {
-        const today = new Date().toISOString().split('T')[0];
-        bookDateInput.min = today;
-      }
-
-      // ---------- CONTACT FORM (simple) ----------
+      // ---------- CONTACT FORM ----------
       const contactForm = document.getElementById('reservationForm');
       if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
@@ -1183,6 +1734,10 @@
           contactForm.reset();
         });
       }
+
+      // ---------- INITIAL RENDER ----------
+      renderOrderPage(); // in case user lands on order page directly
+      renderPastReservations();
 
       // Make sure home nav is active on load
       const homeLink = document.querySelector('.nav-link[data-page="home"]');
