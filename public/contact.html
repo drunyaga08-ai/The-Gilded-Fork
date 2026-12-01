@@ -1,18 +1,76 @@
-<main class="container">
-  <h2>Find us</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2rem;">
-    <div>
-      <p style="color:var(--text-muted);margin-bottom:1.5rem;"><i class="fas fa-map-pin" style="color:var(--accent-3);margin-right:.8rem;"></i> 123 Culinary Lane, Downtown</p>
-      <p style="color:var(--text-muted);margin-bottom:1.5rem;"><i class="fas fa-phone-alt" style="color:var(--accent-3);margin-right:.8rem;"></i> (555) 123-4567</p>
-      <p style="color:var(--text-muted);"><i class="fas fa-envelope" style="color:var(--accent-3);margin-right:.8rem;"></i> hello@gildedfork.com</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact — The Gilded Fork</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="logo"><i class="fas fa-utensils"></i> The Gilded Fork</div>
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/order">Order</a></li>
+        <li><a href="/reservations">Reservations</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact" class="active">Contact</a></li>
+      </ul>
     </div>
-    <div class="card">
-      <form id="contactForm">
-        <div class="form-group"><label>Name</label><input required></div>
-        <div class="form-group"><label>Email</label><input type="email" required></div>
-        <div class="form-group"><label>Message</label><textarea required></textarea></div>
-        <button class="btn" style="width:100%;">Send message</button>
-      </form>
+  </header>
+
+  <main class="container">
+    <h2>Contact the Front Desk</h2>
+    <p class="page-subtitle">Call, email, or message us — we reply within one hour during opening times.</p>
+
+    <div class="contact-layout">
+      <div class="contact-methods">
+        <a href="tel:+15551234567" class="contact-box">
+          <i class="fas fa-phone-alt"></i>
+          <div><strong>Call to book a table</strong><span>(555) 123-4567</span></div>
+        </a>
+        <a href="mailto:frontdesk@gildedfork.com?subject=Table booking request" class="contact-box">
+          <i class="fas fa-envelope"></i>
+          <div><strong>Email the front desk</strong><span>frontdesk@gildedfork.com</span></div>
+        </a>
+        <a href="/reservations" class="contact-box">
+          <i class="fas fa-calendar-check"></i>
+          <div><strong>Book online</strong><span>Instant confirmation</span></div>
+        </a>
+        <a href="https://maps.google.com/?q=123+Culinary+Lane" target="_blank" rel="noopener" class="contact-box">
+          <i class="fas fa-map-pin"></i>
+          <div><strong>Visit us</strong><span>123 Culinary Lane, Downtown</span></div>
+        </a>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:1.5rem;">Send a message</h3>
+        <form id="contactForm">
+          <div class="form-group"><label>Your name *</label><input type="text" id="cName" required></div>
+          <div class="form-group"><label>Email</label><input type="email" id="cEmail"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="cPhone"></div>
+          <div class="form-group"><label>Subject</label><input type="text" id="cSubject" placeholder="Table booking, feedback..."></div>
+          <div class="form-group"><label>Message *</label><textarea id="cBody" required style="min-height:100px;"></textarea></div>
+          <button type="submit" class="btn" style="width:100%;"><i class="fas fa-paper-plane"></i> Send to front desk</button>
+          <p id="contactStatus" style="margin-top:1rem;display:none;text-align:center;"></p>
+        </form>
+      </div>
     </div>
-  </div>
-</main>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><i class="fas fa-utensils" style="color:var(--accent-3)"></i> The Gilded Fork — since 2012</p>
+      <p style="margin-top:.5rem;font-size:.8rem;"><a href="/staff/login" style="color:var(--text-muted);"><i class="fas fa-lock"></i> Staff login</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/contact.js"></script>
+</body>
+</html>

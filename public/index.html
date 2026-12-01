@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>The Gilded Fork · Home</title>
+  <title>The Gilded Fork — Fine Dining</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -24,40 +24,53 @@
     </div>
   </header>
 
-  <main class="container">
-    <div class="hero">
-      <div>
-        <h1>Where <span class="accent">flavor</span> meets artistry</h1>
-        <p>Seasonal ingredients, timeless techniques, and a warm atmosphere. Experience dining as it should be.</p>
-        <a href="/reservations" class="btn"><i class="fas fa-calendar-check"></i> Book a table</a>
-        <a href="/menu" class="btn btn-outline"><i class="fas fa-bag-shopping"></i> Order food</a>
+  <main>
+    <section class="hero-section">
+      <div class="container hero-content">
+        <h1>Fine dining,<br>quietly perfected.</h1>
+        <p>Seasonal ingredients. Timeless technique. A warm room in the heart of downtown.</p>
+        <div class="hero-actions">
+          <a href="/reservations" class="btn">Reserve a table</a>
+          <a href="/menu" class="btn btn-outline">View the menu</a>
+        </div>
       </div>
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Restaurant interior">
-      </div>
-    </div>
+    </section>
 
-    <div class="features">
-      <div class="card">
-        <i class="fas fa-seedling" style="font-size:2.5rem;color:var(--accent-3)"></i>
-        <h3>Farm to table</h3>
-        <p>We partner with local growers to bring the freshest seasonal produce to your plate.</p>
+    <section class="container highlights">
+      <div class="highlight">
+        <i class="fas fa-seedling"></i>
+        <h3>Locally sourced</h3>
+        <p>We work with growers within 100 miles. The menu changes with what they bring to the back door.</p>
       </div>
-      <div class="card">
-        <i class="fas fa-hat-chef" style="font-size:2.5rem;color:var(--accent-3)"></i>
-        <h3>Chef's passion</h3>
-        <p>Award-winning chefs treat every dish as a masterpiece.</p>
+      <div class="highlight">
+        <i class="fas fa-wine-glass-alt"></i>
+        <h3>Curated cellar</h3>
+        <p>A focused list of old and new world wines, chosen to pair — not to impress.</p>
       </div>
-      <div class="card">
-        <i class="fas fa-wine-bottle" style="font-size:2.5rem;color:var(--accent-3)"></i>
-        <h3>Curated wines</h3>
-        <p>Hand-picked old and new world wines, perfectly paired.</p>
+      <div class="highlight">
+        <i class="fas fa-clock"></i>
+        <h3>Open Tue–Sun</h3>
+        <p>Dinner service from 5pm. Weekend lunch from 12pm. Reservations recommended.</p>
       </div>
-    </div>
+    </section>
+
+    <section class="container cta-section">
+      <h2>Ready to join us?</h2>
+      <p>Book online in under a minute, or call the front desk.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a href="/reservations" class="btn">Book a table</a>
+        <a href="tel:+15551234567" class="btn btn-outline"><i class="fas fa-phone-alt"></i> (555) 123-4567</a>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p><i class="fas fa-utensils" style="color:var(--accent-3)"></i> The Gilded Fork · since 2012</p>
+    <div class="container">
+      <p><i class="fas fa-utensils" style="color:var(--accent-3)"></i> The Gilded Fork — since 2012</p>
+      <p style="margin-top:.5rem;font-size:.8rem;">
+        <a href="/staff/login" style="color:var(--text-muted);"><i class="fas fa-lock"></i> Staff login</a>
+      </p>
+    </div>
   </footer>
 
   <script src="/js/main.js"></script>

@@ -1,0 +1,37 @@
+/* Staff-only overrides — optional */
+.staff-body {
+  background: #14110f;
+}
+.staff-header {
+  border-bottom: 1px solid #2b2521;
+}
+.staff-header .logo {
+  color: #c9a961;
+  font-family: 'Playfair Display', serif;
+}
+.staff-badge {
+  display: inline-block;
+  padding: .2rem .7rem;
+  background: rgba(201,169,97,.15);
+  color: #c9a961;
+  border-radius: 4px;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.staff-nav {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #2b2521;
+}
+.staff-nav a {
+  color: #a89c8c;
+  font-size: .9rem;
+  padding: .4rem 0;
+}
+.staff-nav a:hover,
+.staff-nav a.active {
+  color: #c9a961;
+  border-bottom: 1.5px solid #c9a961;
+}

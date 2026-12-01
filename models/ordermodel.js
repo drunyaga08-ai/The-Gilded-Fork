@@ -1,25 +1,15 @@
 const pool = require('../config/db');
 
-async function createOrder({ customer_name, customer_email, allergies, special_occasion, source, table_number, items }) {
+async function createOrder(data) {
+  const { customer_name, customer_email, allergies, special_occasion, source, table_number, items } = data;
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
     const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
     const total = +(subtotal * 1.08).toFixed(2);
-
     const [r] = await conn.execute(
-      `INSERT INTO orders
-       (customer_name, customer_email, total, allergies, special_occasion, source, table_number)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [
-        customer_name,
-        customer_email || null,
-        total,
-        allergies || null,
-        special_occasion || null,
-        source || 'customer',
-        table_number || null
-      ]
+      'INSERT INTO orders (customer_name, customer_email, total, allergies, special_occasion, source, table_number) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [customer_name, customer_email || null, total, allergies || null, special_occasion || null, source || 'customer', table_number || null]
     );
     const orderId = r.insertId;
     for (const item of items) {

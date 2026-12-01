@@ -4,13 +4,11 @@ const { createOrder, getOrderById } = require('../models/orderModel');
 
 router.post('/', async (req, res) => {
   try {
-    const { customer_name, customer_email, allergies, special_occasion, source, table_number, items } = req.body;
-    if (!customer_name || !Array.isArray(items) || !items.length) {
+    const data = req.body;
+    if (!data.customer_name || !Array.isArray(data.items) || !data.items.length) {
       return res.status(400).json({ error: 'Missing name or items' });
     }
-    const result = await createOrder({
-      customer_name, customer_email, allergies, special_occasion, source, table_number, items
-    });
+    const result = await createOrder(data);
     res.status(201).json({ message: 'Order placed', ...result });
   } catch (err) {
     console.error(err);

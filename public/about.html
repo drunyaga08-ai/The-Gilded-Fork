@@ -1,14 +1,53 @@
-<main class="container">
-  <h2>Our story</h2>
-  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;margin-top:2rem;">
-    <div>
-      <p style="color:var(--text-muted);margin-bottom:1.2rem;">Founded in 2012 by chef Elena Rossi and sommelier Marcus Chen, The Gilded Fork began as a tiny 20-seat bistro. Today it stands as a destination for those who appreciate honest food and warm hospitality.</p>
-      <p style="color:var(--text-muted);margin-bottom:1.2rem;">Every plate that leaves our kitchen is designed to spark conversation and create memories.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About — The Gilded Fork</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="logo"><i class="fas fa-utensils"></i> The Gilded Fork</div>
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/order">Order</a></li>
+        <li><a href="/reservations">Reservations</a></li>
+        <li><a href="/about" class="active">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
     </div>
-    <div class="card">
-      <h3>“Simplicity, done perfectly.”</h3>
-      <p style="color:var(--text-muted);margin:1rem 0;">Elena Rossi · Executive Chef</p>
-      <p style="color:var(--text-muted);">Marcus Chen · Sommelier</p>
+  </header>
+
+  <main class="container">
+    <h2>Our Story</h2>
+    <div class="about-layout">
+      <div class="about-text">
+        <p>In 2012, chef Elena Rossi and sommelier Marcus Chen opened a small 20-seat bistro on the corner of Culinary Lane. Elena had spent a decade in Lyon kitchens; Marcus had run wine programs in Napa. They shared one belief: honest food, sourced well, served with warmth.</p>
+        <p>What began as a neighbourhood secret grew — quietly — into a destination. We still use the same suppliers we started with. We still change the menu with the seasons. And we still greet every guest like they are the reason we opened the doors.</p>
+        <p>The Gilded Fork has never chased trends. We cook what we love, and we are grateful you love it too.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <i class="fas fa-quote-left" style="font-size:2rem;color:var(--accent-3);margin-bottom:1rem;"></i>
+        <p style="font-family:'Playfair Display',serif;font-size:1.3rem;line-height:1.5;">"Simplicity, done perfectly."</p>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-top:1rem;">Elena Rossi — Executive Chef</p>
+        <p style="color:var(--text-muted);font-size:.9rem;">Marcus Chen — Sommelier</p>
+      </div>
     </div>
-  </div>
-</main>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><i class="fas fa-utensils" style="color:var(--accent-3)"></i> The Gilded Fork — since 2012</p>
+      <p style="margin-top:.5rem;font-size:.8rem;"><a href="/staff/login" style="color:var(--text-muted);"><i class="fas fa-lock"></i> Staff login</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

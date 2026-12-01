@@ -4,11 +4,11 @@ const { createReservation, getReservationsByEmail } = require('../models/reserva
 
 router.post('/', async (req, res) => {
   try {
-    const data = req.body;
-    if (!data.customer_name || !data.customer_email || !data.reservation_date || !data.reservation_time || !data.guests) {
+    const d = req.body;
+    if (!d.customer_name || !d.customer_email || !d.reservation_date || !d.reservation_time || !d.guests) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
-    const id = await createReservation(data);
+    const id = await createReservation(d);
     res.status(201).json({ message: 'Reservation created', id });
   } catch (err) {
     console.error(err);
